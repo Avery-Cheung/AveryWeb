@@ -19,6 +19,16 @@
 
 HTTP(S) 页面接近底部时，由浏览器自动裁透明边、缩放、压缩并缓存，再沿用原随机旋转和受控重叠算法。GIF、SVG 和识别出的动画保留原资源。首次仍需下载完整原图；命中本地缓存可避免重复处理和原图请求。双击 HTML 为安全原图预览，不启用运行时压缩。参数在 `sticker-config.json`，详见 [运行时算法](docs/sticker-runtime.md)。
 
+## 专辑封面插件与 Roll
+
+双击 `watch-album-covers.cmd` 开启监视，之后保存 `music-pool.txt` 即自动识别新专辑、下载官方封面至 `assets/music/covers/` 并更新页面引用。单次同步使用 `sync-album-covers.cmd`。已有封面直接复用；失败保留旧图。说明见 [自动封面插件](plugins/album-covers/README.md)。监视器需要保持运行，不会自动安装系统服务。
+
+“今日在听”标题右侧的骰子可 Roll：每一轮不重复已看过的专辑，全部看完后重开一轮，并跳过当前这张。手动 Roll 只影响当前页面，不改变其他访客的每日推荐；刷新回到默认每日推荐，北京时间跨日也会恢复每日逻辑。封面仍可跳转 Apple Music。
+
+## 图标维护
+
+处理后的 CD + 胶带 A 母版为 `brand-source/icon-master.png`，按 17° 目标收窄胶带并恢复褶皱。`node tools/build-icons.cjs` 导出 16/32/48/64/128/180/192/512px PNG、多尺寸 ICO 和 SVG 兼容包装。SVG 包装内部仍是 PNG，不是矢量重绘。正式页使用 ICO + 16/32px PNG，手机收藏使用 180px PNG；母版不会进入发布包。构建品牌资源不会重新生成旧的字母 a 图标。
+
 ## 开发检查
 
 需要 Node.js 18+、Python 3.10+。静态网页无需 Node/Python 运行依赖，以下依赖仅用于构建与检查：

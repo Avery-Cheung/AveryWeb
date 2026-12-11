@@ -193,3 +193,7 @@ picture { display:block; }
 .music-roll:focus-visible{outline:2px solid #207795;outline-offset:3px}
 .music-roll:disabled{opacity:.45;cursor:default}
 @media(pointer:coarse){.site-music .side-heading{min-height:48px}.music-roll{width:40px;height:40px}}
+
+.mini-window .avatar.avatar--logo{display:block;width:88px;height:88px;border:0;border-radius:0;background:none;box-shadow:none;margin:0 auto 10px;padding:0}
+.avatar--logo img{display:block;width:100%;height:100%;object-fit:contain}
+@media(max-width:760px){.mini-window .avatar.avatar--logo{width:40px;height:40px;flex:none;margin:0 5px 0 0}}

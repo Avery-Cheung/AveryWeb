@@ -11,6 +11,12 @@ icon_version=hashlib.sha256((ROOT/'assets/brand/icon-32.png').read_bytes()).hexd
 for name in pages:
  p=ROOT/name;s=BeautifulSoup(p.read_text('utf-8'),'html.parser');url=BASE+('' if name=='index.html' else name)
  for node in s.select('meta[property^="og:"],meta[name^="twitter:"],link[rel="canonical"],link[rel="icon"],link[rel="apple-touch-icon"],link[rel="shortcut icon"]'):node.decompose()
+ # Version the interactive music assets as well as icons after a behavior update.
+ for tag in s.select('script[src],link[rel="stylesheet"]'):
+  attribute='src' if tag.name=='script' else 'href';asset=tag.get(attribute,'').split('?')[0]
+  if asset in {'assets/personal/music-daily.js','personal-polish.css'}:
+   tag[attribute]=asset+'?v='+hashlib.sha256((ROOT/asset).read_bytes()).hexdigest()[:10]
+ for img in s.select('img[data-brand-icon]'):img['src']='assets/brand/icon-192.png?v='+icon_version
  description=s.select_one('meta[name="description"]')['content']
  for prop,value in {'og:title':s.title.get_text(),'og:description':description,'og:type':'website','og:url':url,'og:site_name':'averycheung.me','og:locale':'zh_CN','og:image':BASE+'assets/brand/og-cover.png','og:image:width':'1200','og:image:height':'630','og:image:alt':'Avery 的个人介绍与作品：游戏开发、交互研究和 AI 应用。'}.items():s.head.append(s.new_tag('meta',attrs={'property':prop,'content':value}))
  for key,value in {'twitter:card':'summary_large_image','twitter:title':s.title.get_text(),'twitter:description':description,'twitter:image':BASE+'assets/brand/og-cover.png'}.items():s.head.append(s.new_tag('meta',attrs={'name':key,'content':value}))

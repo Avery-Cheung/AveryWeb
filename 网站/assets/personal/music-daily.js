@@ -84,7 +84,8 @@
     heading?.append(rollButton);
     function currentEntry(){
       const day=dayNumber();if(day!==sessionDay){manualUrl=null;seen.clear();sessionDay=day;}
-      const daily=choose(pool),entry=pool.find(p=>p.url===manualUrl)||daily;if(entry)seen.add(entry.url);return entry;
+      const daily=choose(pool),manual=pool.find(p=>p.url===manualUrl);if(manualUrl&&!manual)manualUrl=null;
+      const entry=manual||daily;if(entry)seen.add(entry.url);return entry;
     }
     async function ensureArtwork(entry){
       if(entry&&!entry.artwork&&!artworkURL(metadata[entry.url]?.artwork)&&/^https?:$/.test(root.location.protocol)){
@@ -99,7 +100,7 @@
     }
     rollButton.addEventListener('click',roll);
     function paint(){
-      if(stopped)return;const now=Date.now(),entry=choose(pool,now),meta=entry&&metadata[entry.url];
+      if(stopped)return;const now=Date.now(),entry=currentEntry(),meta=entry&&metadata[entry.url];
       container.innerHTML=markup(entry?{...entry,title:entry.title||(typeof meta?.title==='string'?meta.title:''),artist:entry.artist||(typeof meta?.artist==='string'?meta.artist:''),artwork:entry.artwork||artworkURL(meta?.artwork)}:null,now);
       rollButton.disabled=pool.length<2||busy||rollBusy;rollButton.setAttribute('aria-busy',String(rollBusy));
       container.dataset.musicDay=dayLabel(dayNumber(now));container.dataset.musicUrl=entry?.url||'';container.dataset.musicCount=String(pool.length);container.dataset.musicMode=manualUrl?'roll':'daily';container.dataset.rollSeen=String(seen.size);shownDay=dayNumber(now);
