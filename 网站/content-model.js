@@ -1,6 +1,6 @@
 (function(root){
  'use strict';
- const THEMES=Object.freeze(['aero','underground','formal','y2k','light','dark']);
+ const THEMES=Object.freeze(['aero']);
  const text=(v,max=200)=>typeof v==='string'?v.trim().slice(0,max):'';
  function safeURL(value){try{const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password?u.href:null;}catch{return null;}}
  function normalizeContent(data){

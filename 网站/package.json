@@ -1,0 +1,17 @@
+{
+  "name": "avery-personal-website",
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node tests/assets.cjs && node tests/security.cjs && node tests/aero-player.cjs && node tests/music-daily.cjs",
+    "test:browser": "node tests/personal-b.browser.cjs",
+    "test:stickers": "node tests/sticker-runtime.browser.cjs",
+    "test:release": "node tests/release.browser.cjs",
+    "test:editor": "python tests/editor-save.py",
+    "build:release": "python tools/build-release.py",
+    "test:daily": "node tests/daily-home.browser.cjs",
+    "test:music-release": "python tests/music-release.py"
+  }
+}

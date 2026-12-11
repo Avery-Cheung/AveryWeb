@@ -1,0 +1,8 @@
+{
+  "outputDirectory": "assets/music/covers",
+  "workers": 2,
+  "timeoutSeconds": 10,
+  "maxDownloadBytes": 8388608,
+  "pollSeconds": 1,
+  "retrySeconds": 300
+}

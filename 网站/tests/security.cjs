@@ -12,19 +12,23 @@ class Element{
  set innerHTML(_){throw new Error('Unsafe HTML sink used');}
 }
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8');const script=fs.readFileSync(path.join(root,'app.js'),'utf8');const contentSource=fs.readFileSync(path.join(root,'content.js'),'utf8');
-for(const theme of THEMES){
+assert.deepEqual(THEMES,['aero']);
+for(const theme of ['aero','formal']){
  const elements={};const get=k=>elements[k]||(elements[k]=new Element());let saved=theme;const window={AveryModel:require('../content-model.js'),addEventListener(){}};vm.runInNewContext(contentSource,{window});
  // Content markup must be rendered as text, including hostile input.
  window.AVERY_CONTENT.notes.push({id:'hostile-note',status:'published',title:'<img src=x onerror=alert(1)>',description:'<script>alert(1)</script>',body:['<svg onload=alert(1)>'],tags:[],date:'2026-10-24'});
  const document={documentElement:{dataset:{theme:'aero'}},querySelector:get,querySelectorAll:()=>[],createElement:t=>new Element(t),createDocumentFragment:()=>new Element('fragment'),createTextNode:t=>({textContent:t})};
  vm.runInNewContext(script,{window,document,localStorage:{getItem:()=>saved,setItem:(k,v)=>saved=v},location:{protocol:'file:',hash:'#home'},Date,console});
- assert.equal(document.documentElement.dataset.theme,theme);assert.equal(get('#theme').value,theme);get('#theme').value='formal';get('#theme').events.change();assert.equal(saved,'formal');
+ assert.equal(document.documentElement.dataset.theme,'aero');
  get('#search').value='ROG1';get('#search').events.input();const cards=get('#feed').children[0].children;assert.equal(cards.length,1);assert.equal(cards[0].children[1].textContent,'System Purge');
  get('#search').value='hostile';get('#search').events.input(); // search searches text, not IDs
  get('#search').value='<img';get('#search').events.input();const note=get('#feed').children[0].children[0];assert.equal(note.children[1].textContent,'<img src=x onerror=alert(1)>');
 }
-assert.ok(!/innerHTML|insertAdjacentHTML|eval\(/.test(script));assert.ok(script.includes("frame.setAttribute('sandbox','allow-scripts')"));assert.ok(script.includes('event.source!==frame.contentWindow'));assert.ok(!script.includes('allow-same-origin'));
+assert.ok(!/innerHTML|insertAdjacentHTML|eval\(/.test(script));
+assert.ok(!script.includes("frame.src='stats.html'"),'Removed visitor counter must not load its service');
+assert.ok(!html.includes('id="stats-note"'),'Removed visitor counter must not leave its widget');
+assert.ok(!script.includes('allow-same-origin'));
 for(const filename of ['index.html','sketchbook.html']){const s=fs.readFileSync(path.join(root,filename),'utf8');assert.ok(s.includes('Content-Security-Policy'));assert.ok(!/<script(?![^>]*src=)[^>]*>/i.test(s));assert.ok(!/\sstyle=|\sonclick=/i.test(s));}
 assert.ok(!html.includes('unsafe-inline'));assert.ok(html.indexOf('content-model.js')<html.indexOf('app.js'));
 const stats=fs.readFileSync(path.join(root,'stats.html'),'utf8');const inline=stats.match(/<script>([\s\S]*?)<\/script>/)[1];const hash=require('node:crypto').createHash('sha256').update(inline).digest('base64');assert.ok(stats.includes('sha256-'+hash));
-console.log('PASS: URL validation, malformed content, duplicates, dates, immutable model, six themes, search, hostile text rendering, CSP and sandbox isolation.');
+console.log('PASS: URL validation, malformed content, duplicates, dates, immutable model, Aero theme, search, hostile text rendering, CSP and removed visitor counter.');

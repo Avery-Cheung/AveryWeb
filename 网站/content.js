@@ -7,7 +7,7 @@ window.AVERY_CONTENT = {
       "title": "Just One More Plug",
       "subtitle": "就差一个插头 · 空间解谜",
       "category": "网页游戏",
-      "description": "将排插空间冲突变成可玩的谜题：观察插脚与外壳，安排位置，探索局部可行却导致全局死局的摆法。线上包含四地区关卡、无尽模式、实验室与算法回放。",
+      "description": "个人 AI 辅助开发的网页空间解谜游戏。将排插空间冲突变成可玩的谜题：观察插脚与外壳，安排位置，探索局部可行却导致全局死局的摆法。线上包含四地区关卡、无尽模式、实验室与算法回放。",
       "url": "https://plug.averycheung.me/",
       "art": "abyss",
       "tags": [
@@ -25,7 +25,7 @@ window.AVERY_CONTENT = {
       "subtitle": "生成式设计工作台 · v0.2.2 Beta",
       "category": "创意工具",
       "description": "一款生成可编辑海报的本地优先设计工具。我主导产品方向、视觉与交互需求、AI 辅助开发组织及人工验收，推动设计引擎接入 Agent 工作流。",
-      "url": "https://formlab-bmm.pages.dev/",
+      "url": "https://formlab.averycheung.me/",
       "art": "rain",
       "tags": [
         "生成式设计",

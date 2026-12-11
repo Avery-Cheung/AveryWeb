@@ -8,3 +8,6 @@
 **/__pycache__/
 *.py[cod]
 *.tmp
+
+# Local development dependencies
+**/node_modules/

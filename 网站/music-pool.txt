@@ -1,0 +1,17 @@
+# 今天在听 · 每行一个 Apple Music 专辑链接。
+# 至少两条有效链接，才能每天换一项且不与昨天相同。
+# 也可写：链接 | 自定义标题 | assets/music/covers/封面.webp
+# 以 # 开头的行和空行会被忽略，重复链接自动合并。
+https://music.apple.com/cn/album/purple-rain/1746833068
+https://music.apple.com/cn/album/%E6%88%91%E8%A6%81%E5%BF%AB%E6%A8%82/201549770
+https://music.apple.com/cn/album/whats-the-story-morning-glory-deluxe-edition-remastered/895127002
+https://music.apple.com/cn/album/bunny/1669579209
+https://music.apple.com/cn/album/a-song-for-you/1423236399
+https://music.apple.com/cn/album/the-pianoman-at-christmas/1534875377
+https://music.apple.com/cn/album/amoroso/404520885
+https://music.apple.com/cn/album/new-edition-expanded/1443914473
+https://music.apple.com/cn/album/let-go-20th-anniversary-edition/1626353802
+https://music.apple.com/cn/album/out-of-time-with-tomoko-aran-single/6804671309
+https://music.apple.com/cn/album/chet-baker-quartet/1520416424
+https://music.apple.com/cn/album/space-dandy-original-soundtrack-1-best-hit-bbp/834709552
+https://music.apple.com/cn/album/lsc/1413646778

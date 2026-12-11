@@ -1,0 +1,25 @@
+{
+  "sourceDirectory": "assets/stickers",
+  "recursive": true,
+  "enabledPages": [
+    "personal"
+  ],
+  "seed": "avery-stickers-01",
+  "align": "center",
+  "maxSize": 132,
+  "mobileScale": 0.72,
+  "maxRotation": 8,
+  "overlapChance": 0.42,
+  "maxOverlapRatio": 0.18,
+  "maxTotalOcclusion": 0.24,
+  "gap": 12,
+  "padding": 14,
+  "compression": {
+    "enabled": true,
+    "maxSide": 512,
+    "quality": 0.86,
+    "maxBytes": 98304,
+    "cacheEntries": 128,
+    "cacheBytes": 33554432
+  }
+}
