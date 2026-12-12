@@ -26,12 +26,14 @@
   }
   function applyProfile(doc=document,config=window.SITE_CONFIG){
     const profile=settings(config);
+    const t=window.AveryI18n?.t || (source=>source);
     for(const node of doc.querySelectorAll('[data-profile-text]')){
-      const value=profile[node.dataset.profileText];if(typeof value==='string')node.textContent=value;
+      const value=profile[node.dataset.profileText];if(typeof value==='string')node.textContent=t(value);
     }
     for(const a of doc.querySelectorAll('[data-public-email]')){
       a.hidden=!profile.email;a.href=profile.email?'mailto:'+profile.email:'';
-      a.textContent=a.dataset.shortLabel||profile.email;a.setAttribute('aria-label','发送邮件至 '+profile.email);
+      a.textContent=t(a.dataset.shortLabel||profile.email);
+      a.setAttribute('aria-label',window.AveryI18n?t('发送邮件至 {email}',{email:profile.email}):'发送邮件至 '+profile.email);
     }
     for(const a of doc.querySelectorAll('[data-public-github]')){
       a.href='https://github.com/'+profile.githubUser;

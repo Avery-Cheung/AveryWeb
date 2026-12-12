@@ -17,8 +17,8 @@ def build(filename,title,subtitle,kicker,lead,meta,sections,actions):
  soup.head.append(copy.copy(home.select_one('meta[name="referrer"]')))
  tag=soup.new_tag('title');tag.string=BeautifulSoup(title,'html.parser').get_text()+' · Avery / averycheung.me';soup.head.append(tag)
  soup.head.append(soup.new_tag('meta',attrs={'name':'description','content':lead}))
- for css in ['personal-b.css','personal-polish.css','case-layout.css']:soup.head.append(soup.new_tag('link',rel='stylesheet',href=css))
- for js in ['content.js','site-config.js','content-model.js','project-details.js','portfolio-settings.js','case.js']:soup.head.append(soup.new_tag('script',src=js,defer=''))
+ for css in ['personal-b.css','personal-polish.css','case-layout.css','assets/personal/language.css']:soup.head.append(soup.new_tag('link',rel='stylesheet',href=css))
+ for js in ['assets/personal/translations.js','assets/personal/i18n.js','content.js','site-config.js','content-model.js','project-details.js','portfolio-settings.js','case.js']:soup.head.append(soup.new_tag('script',src=js,defer=''))
  soup.body.append(BeautifulSoup('<a class="skip-link" href="#main">跳到正文</a>','html.parser'))
  header=copy.copy(home.select_one('.topbar'))
  for a in header.select('a[href^="#"]'):
