@@ -70,16 +70,17 @@
     const kept={};for(const key of [day-1,day,day+1])if(history[key])kept[key]=history[key];kept[day]={url:entry.url,pool:id};write(HISTORY,kept);return entry;
   }
   const fallback=()=>normalize(root.LAB_MUSIC?.playlists||[]);
+  const t=root.AveryI18n?.t || ((source,params)=>source.replace('{title}',()=>params?.title??''));
   function markup(entry,now=Date.now()){
-    const title=entry?.title||('Apple Music '+(entry?.kind||'分享')),artwork=artworkURL(entry?.artwork),label=dayLabel(dayNumber(now));
-    return `<section class="daily-listening" aria-label="今日在听">${entry&&artwork?`<figure class="daily-music-cover"><a class="music-cover-link" href="${esc(entry.url)}" target="_blank" rel="noopener noreferrer" aria-label="在 Apple Music 打开${esc(title)}"><img class="music-artwork" src="${esc(artwork)}" alt="${esc(title)}封面" decoding="async" referrerpolicy="no-referrer"/></a></figure>`:''}<time class="daily-music-date" datetime="${label}">${label}</time></section>`;
+    const title=entry?.title||('Apple Music '+t(entry?.kind||'分享')),artwork=artworkURL(entry?.artwork),label=dayLabel(dayNumber(now));
+    return `<section class="daily-listening" aria-label="${esc(t('今日在听'))}">${entry&&artwork?`<figure class="daily-music-cover"><a class="music-cover-link" href="${esc(entry.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(t('在 Apple Music 打开{title}',{title}))}"><img class="music-artwork" src="${esc(artwork)}" alt="${esc(t('{title}封面',{title}))}" decoding="async" referrerpolicy="no-referrer"/></a></figure>`:''}<time class="daily-music-date" datetime="${label}">${label}</time></section>`;
   }
   const render=()=>markup(pick(fallback()));
   function mount(container){
     const saved=read(POOL,null);
     let pool=normalize(Array.isArray(saved)?saved:fallback()),metadata={},timer=0,busy=false,stopped=false,shownDay=null,manualUrl=null,rollBusy=false,sessionDay=dayNumber(),seen=new Set();
     const heading=container.closest('.site-music')?.querySelector('h2'),rollButton=root.document.createElement('button');
-    rollButton.type='button';rollButton.className='music-roll';rollButton.title='随机换一张专辑';rollButton.setAttribute('aria-label','随机换一张专辑');
+    rollButton.type='button';rollButton.className='music-roll';
     rollButton.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/><g fill="currentColor"><circle cx="8" cy="8" r="1.3"/><circle cx="16" cy="8" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="8" cy="16" r="1.3"/><circle cx="16" cy="16" r="1.3"/></g></svg>';
     heading?.append(rollButton);
     function currentEntry(){
@@ -101,6 +102,7 @@
     rollButton.addEventListener('click',roll);
     function paint(){
       if(stopped)return;const now=Date.now(),entry=currentEntry(),meta=entry&&metadata[entry.url];
+      rollButton.title=t('随机换一张专辑');rollButton.setAttribute('aria-label',rollButton.title);
       container.innerHTML=markup(entry?{...entry,title:entry.title||(typeof meta?.title==='string'?meta.title:''),artist:entry.artist||(typeof meta?.artist==='string'?meta.artist:''),artwork:entry.artwork||artworkURL(meta?.artwork)}:null,now);
       rollButton.disabled=pool.length<2||busy||rollBusy;rollButton.setAttribute('aria-busy',String(rollBusy));
       container.dataset.musicDay=dayLabel(dayNumber(now));container.dataset.musicUrl=entry?.url||'';container.dataset.musicCount=String(pool.length);container.dataset.musicMode=manualUrl?'roll':'daily';container.dataset.rollSeen=String(seen.size);shownDay=dayNumber(now);
@@ -121,8 +123,8 @@
       }catch{}finally{busy=false;paint();}
     }
     function wake(){if(!root.document.hidden&&shownDay!==dayNumber())refresh();}
-    function destroy(event){if(event?.persisted)return;stopped=true;rollButton.removeEventListener('click',roll);clearTimeout(timer);root.document.removeEventListener('visibilitychange',wake);root.removeEventListener('pageshow',wake);root.removeEventListener('pagehide',destroy);}
-    root.document.addEventListener('visibilitychange',wake);root.addEventListener('pageshow',wake);root.addEventListener('pagehide',destroy);paint();refresh();return {refresh,roll,destroy};
+    function destroy(event){if(event?.persisted)return;stopped=true;rollButton.removeEventListener('click',roll);clearTimeout(timer);root.document.removeEventListener('visibilitychange',wake);root.removeEventListener('avery:language-changed',paint);root.removeEventListener('pageshow',wake);root.removeEventListener('pagehide',destroy);}
+    root.document.addEventListener('visibilitychange',wake);root.addEventListener('avery:language-changed',paint);root.addEventListener('pageshow',wake);root.addEventListener('pagehide',destroy);paint();refresh();return {refresh,roll,destroy};
   }
   const renderGarden=()=>render();
   const api=Object.freeze({render,renderGarden,mount,parse,normalize,pick,rollRemaining,dayNumber,dayLabel,validURL,artworkURL});

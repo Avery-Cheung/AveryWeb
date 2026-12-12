@@ -1,0 +1,82 @@
+/* Native picker with the same glass treatment as the toolbar. */
+.language-picker {
+  position:relative;
+  flex:none;
+  display:inline-flex;
+  align-items:center;
+  cursor:pointer;
+}
+.language-picker::before, .language-picker::after {
+  content:"";
+  position:absolute;
+  pointer-events:none;
+}
+.language-picker::before {
+  left:7px;
+  width:21px;
+  height:21px;
+  background:url("../aero/globe.svg") center/contain no-repeat;
+}
+.language-picker::after {
+  right:11px;
+  width:5px;
+  height:5px;
+  margin-top:-3px;
+  border:solid #235369;
+  border-width:0 1.5px 1.5px 0;
+  transform:rotate(45deg);
+}
+#site-language {
+  appearance:none;
+  box-sizing:border-box;
+  min-height:32px;
+  min-width:118px;
+  padding:4px 25px 4px 32px;
+  border:1px solid #527e93;
+  border-radius:5px;
+  color:#173f53;
+  font:500 13px/1.5 "Segoe UI",system-ui,sans-serif;
+  text-shadow:0 1px white;
+  background:linear-gradient(#fff,#e4f5fa 46%,#badbe9 50%,#ebf9fd);
+  box-shadow:inset 0 0 0 1px #ffffffd9,0 1px 2px #244c6230;
+  cursor:pointer;
+}
+#site-language:hover { border-color:#386850; background:linear-gradient(#fff,#e6f9ec 46%,#b6ddcb 50%,#f2fff7); }
+#site-language:focus-visible { outline:2px solid #175f7e; outline-offset:3px; }
+#site-language option { background:white; color:#173f53; }
+body > .language-picker { position:fixed; z-index:201; top:18px; right:18px; }
+body > .language-picker select { background:#fff9eb; border-color:#947e65; }
+:lang(ko) body { font-family:"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif; word-break:keep-all; }
+html[lang="zh-Hant"] body { font-family:"Segoe UI","PingFang TC","Microsoft JhengHei",sans-serif; }
+.search input { min-width:0; }
+#feed .post-bottom a { white-space:normal; }
+@media (max-width:620px) {
+  .topbar { gap:5px 8px; }
+  .header-links { order:1; width:100%; justify-content:flex-start; margin-left:0; gap:18px; border-top:1px solid #9abcc9; }
+  .language-picker { margin-left:auto; }
+}
+@media (max-width:360px) {
+  .topbar .brand { font-size:16px; letter-spacing:.35px; }
+  #site-language { min-width:0; padding-left:27px; padding-right:21px; }
+  .language-picker::before { left:4px; }
+  .language-picker::after { right:9px; }
+}
+@media (pointer:coarse) {
+  #site-language { min-height:40px; }
+}
+@media (forced-colors:active) {
+  #site-language { appearance:auto; padding:4px; }
+  .language-picker::before, .language-picker::after { display:none; }
+}
+
+.translation-credit:not([hidden]) {
+  display: block;
+  width: fit-content;
+  margin: 5px 0 9px;
+  padding: 2px 7px;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  font: 500 12px/1.45 system-ui, sans-serif;
+  letter-spacing: .02em;
+  opacity: .82;
+}

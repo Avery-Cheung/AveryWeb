@@ -11,10 +11,12 @@ icon_version=hashlib.sha256((ROOT/'assets/brand/icon-32.png').read_bytes()).hexd
 for name in pages:
  p=ROOT/name;s=BeautifulSoup(p.read_text('utf-8'),'html.parser');url=BASE+('' if name=='index.html' else name)
  for node in s.select('meta[property^="og:"],meta[name^="twitter:"],link[rel="canonical"],link[rel="icon"],link[rel="apple-touch-icon"],link[rel="shortcut icon"]'):node.decompose()
- # Version the interactive music assets as well as icons after a behavior update.
+ # Version the language catalog and renderers together with the music assets.
  for tag in s.select('script[src],link[rel="stylesheet"]'):
   attribute='src' if tag.name=='script' else 'href';asset=tag.get(attribute,'').split('?')[0]
-  if asset in {'assets/personal/music-daily.js','personal-polish.css'}:
+  if asset in {'assets/personal/music-daily.js','personal-polish.css','assets/personal/language.css',
+               'assets/personal/i18n.js','assets/personal/translations.js','assets/personal/footer-stickers.js',
+               'app.js','case.js','portfolio-settings.js','personal-b.js'}:
    tag[attribute]=asset+'?v='+hashlib.sha256((ROOT/asset).read_bytes()).hexdigest()[:10]
  for img in s.select('img[data-brand-icon]'):img['src']='assets/brand/icon-192.png?v='+icon_version
  description=s.select_one('meta[name="description"]')['content']

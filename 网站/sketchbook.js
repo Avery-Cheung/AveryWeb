@@ -18,7 +18,7 @@ const PORTALS = [
         id: 'abyss',
         url: 'https://avery-cheung.github.io/Project-ABYSS/',
         title: 'ABYSS',
-        sub: 'The Deep End',
+        sub: '深渊',
         offset: [-300, 120],
         color: '#111',
         layer: 1.0,
@@ -28,7 +28,7 @@ const PORTALS = [
         id: 'rog1',
         url: 'https://avery-cheung.github.io/rog1/',
         title: 'System Purge',
-        sub: 'System Crash',
+        sub: '系统崩溃',
         offset: [250, -180],
         color: '#d93025',
         layer: 1.0,
@@ -38,7 +38,7 @@ const PORTALS = [
         id: 'rain',
         url: 'https://avery-cheung.github.io/ChillInRain/',
         title: 'Chill in Rain',
-        sub: 'Safe House',
+        sub: '安全屋',
         offset: [180, 220],
         color: '#1a73e8',
         layer: 1.0,
@@ -59,7 +59,7 @@ function init() {
         mouse.y = (e.clientY - height/2) / (height/2);
     });
 
-    window.addEventListener('click', handleClick);
+    canvas.addEventListener('click', handleClick);
 
     generateWorld();
     animate();
@@ -98,7 +98,7 @@ function generateWorld() {
         size: 200, font: 'Rock Salt', color: 'rgba(0,0,0,0.08)'
     });
     DECORATIONS.push({
-        type: 'text', text: 'Digital Garden', x: 0, y: 80, layer: 0.85,
+        type: 'text', text: '数字花园', x: 0, y: 80, layer: 0.85,
         size: 40, font: 'Gloria Hallelujah', color: 'rgba(0,0,0,0.1)'
     });
 
@@ -177,7 +177,7 @@ function drawItem(ctx, item, x, y) {
         ctx.fillStyle = item.color;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText(item.text, 0, 0);
+        ctx.fillText(window.AveryI18n.t(item.text), 0, 0);
     } 
     else if (item.type === 'shape') {
         ctx.strokeStyle = item.color;
@@ -233,7 +233,7 @@ function drawPortal(ctx, p) {
     if (isHover) {
         ctx.fillStyle = p.color;
         ctx.font = '18px "Caveat"';
-        ctx.fillText(p.sub, 0, 25);
+        ctx.fillText(window.AveryI18n.t(p.sub), 0, 25, 134);
     }
 
     ctx.strokeStyle = isHover ? p.color : '#444';

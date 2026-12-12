@@ -8,7 +8,10 @@
   const manifest=()=>window.AVERY_STICKERS||{settings:{},images:[],warnings:[]};
   const demo=page==='stickers';
   if(!demo&&!(manifest().settings.enabledPages||['personal']).includes(page))return;
-  const section=document.createElement('section');section.className='footer-stickers';section.setAttribute('aria-label','图像收藏');section.dataset.ready='false';
+  const section=document.createElement('section');section.className='footer-stickers';section.dataset.ready='false';
+  function translateLabel(){section.setAttribute('aria-label',window.AveryI18n?.t('图像收藏')||'图像收藏');}
+  translateLabel();
+  window.addEventListener('avery:language-changed',translateLabel);
   section.innerHTML='<div class="sticker-strip-label"><span>IMAGE COLLECTION</span><span aria-hidden="true">✧</span></div><div class="sticker-field" aria-hidden="true"></div>';
   const field=section.querySelector('.sticker-field'),nodes=new Map();let assets=[],overrides={},fingerprint='',frame=0,lastWidth=0,refreshing=false;
   let status=null,count=null,refreshButton=null;
